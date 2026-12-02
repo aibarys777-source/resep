@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Other — MessageLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Раздел внешней/ограниченной роли (Other)</h2>
+  <p style="color: #94a3b8;">Отображаются только публичные сообщения без пометки конфиденциальности.</p>
+  {% for item in items %}
+    <div class="msg-item">
+      <strong>{{ item.title }}</strong>
+      <div style="color: #94a3b8; font-size: 13px;">Автор: {{ item.author.username }} · {{ item.created_at|date:"d.m.Y H:i" }}</div>
+      <p style="margin: 6px 0 0;">{{ item.body }}</p>
+    </div>
+  {% empty %}
+    <p style="color: #94a3b8;">Публичных сообщений пока нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}
