@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Manager — MessageLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Панель руководителя (Manager)</h2>
+  <p style="color: #94a3b8;">Управление сообщениями и просмотр ролей пользователей.</p>
+  {% for item in items %}
+    <div class="msg-item" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+      <div>
+        <strong>{{ item.title }}</strong>
+        {% if item.is_confidential %}<span class="badge badge-warn">Confidential</span>{% endif %}
+        <div style="color: #94a3b8; font-size: 13px;">Автор: {{ item.author.username }} · {{ item.created_at|date:"d.m.Y H:i" }}</div>
+        <p style="margin: 6px 0 0;">{{ item.body }}</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="delete_id" value="{{ item.id }}">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+  {% empty %}
+    <p style="color: #94a3b8;">Сообщений нет.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Пользователи и роли</h3>
+  <table>
+    <thead>
+      <tr><th>Пользователь</th><th>Роль</th></tr>
+    </thead>
+    <tbody>
+      {% for p in profiles %}
+        <tr><td>{{ p.user.username }}</td><td><span class="badge">{{ p.role }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
