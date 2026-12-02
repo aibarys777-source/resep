@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Member — MessageLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Раздел участника (Member)</h2>
+  <p style="color: #94a3b8;">Создание сообщений и просмотр доступных записей.</p>
+  <form method="post">
+    {% csrf_token %}
+    <label for="id_title">Заголовок</label>
+    <input type="text" id="id_title" name="title" required>
+
+    <label for="id_body">Текст сообщения</label>
+    <textarea id="id_body" name="body" rows="3" required></textarea>
+
+    <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+      <input type="checkbox" name="is_confidential">
+      <span>Конфиденциальное сообщение</span>
+    </label>
+
+    <button type="submit" class="btn btn-primary">Отправить</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Доступные сообщения</h3>
+  {% for item in items %}
+    <div class="msg-item">
+      <strong>{{ item.title }}</strong>
+      {% if item.is_confidential %}<span class="badge badge-warn">Confidential</span>{% endif %}
+      <div style="color: #94a3b8; font-size: 13px;">Автор: {{ item.author.username }} · {{ item.created_at|date:"d.m.Y H:i" }}</div>
+      <p style="margin: 6px 0 0;">{{ item.body }}</p>
+    </div>
+  {% empty %}
+    <p style="color: #94a3b8;">Сообщений пока нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}
