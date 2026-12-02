@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MessageLens{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    nav a, .btn {
+      color: #e2e8f0;
+      background: #334155;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    nav a:hover, .btn:hover { background: #475569; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    main { max-width: 960px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .msg-item {
+      border-bottom: 1px solid #334155;
+      padding: 12px 0;
+    }
+    .msg-item:last-child { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #334155;
+    }
+    .badge-warn { color: #fbbf24; border-color: #92400e; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 14px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">MessageLens · Case 41</a>
+    {% if user.is_authenticated %}
+      <nav>
+        <span class="badge">{{ user.username }}</span>
+        <a href="/member/">Member</a>
+        <a href="/other/">Other</a>
+        <a href="/manager/">Manager</a>
+        <a href="/auditor/">Auditor</a>
+        <a href="/audit/">Audit Log</a>
+        <a href="/logout/">Выйти</a>
+      </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
