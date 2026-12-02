@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Вход — MessageLens{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 440px; margin: 24px auto;">
+  <h2>Вход в MessageLens</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label for="id_username">Логин</label>
+    <input type="text" id="id_username" name="username" required autofocus>
+
+    <label for="id_password">Пароль</label>
+    <input type="password" id="id_password" name="password" required>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+  </form>
+  <p style="margin-top: 16px; font-size: 13px; color: #94a3b8;">
+    Демо-аккаунты: <code>member</code>, <code>other</code>, <code>manager</code>, <code>auditor</code><br>
+    Пароль: <code>MessageLens-Demo-2026</code>
+  </p>
+</div>
+{% endblock %}
