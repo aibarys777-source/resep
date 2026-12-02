@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Auditor — MessageLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Панель аудитора (Auditor)</h2>
+  <p style="color: #94a3b8;">Просмотр журнала действий и активности пользователей.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Время</th>
+        <th>Пользователь</th>
+        <th>Роль</th>
+        <th>Действие</th>
+        <th>Детали</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+        <tr>
+          <td>{{ log.created_at|date:"d.m.Y H:i:s" }}</td>
+          <td>{{ log.actor.username|default:"system" }}</td>
+          <td><span class="badge">{{ log.role_snapshot|default:"-" }}</span></td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.details }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" style="color: #94a3b8;">Записей пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
